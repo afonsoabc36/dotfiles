@@ -50,6 +50,8 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 # and nm-applet is a desktop environment-independent system tray GUI for it.
 exec --no-startup-id nm-applet
 
+exec_always --no-startup-id xrdb ~/.Xresources
+
 # Set border color for focused windows (TokyoNight colors)
 # class                 border  backgr. text    indicator child_border
 client.focused          #7aa2f7 #ffffff00 #c0caf5 #7aa2f7 #7aa2f7
