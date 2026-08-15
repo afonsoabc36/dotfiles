@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Function to wait for a window with a given class name
 wait_for_window_in_workspace() {
@@ -7,13 +7,13 @@ wait_for_window_in_workspace() {
     # sleep 0.1
 
     while true; do
-        if i3-msg -t get_tree | grep "name\":\"${workspace}\".*class\":\"${app_class}" ; then
+        if i3-msg -t get_tree | grep "name\":\"${workspace}\".*class\":\"${app_class}"; then
             # echo "Found $app_class in workspace $workspace" | tee -a "$LOGFILE"
             sleep 0.5 # Just in case
             break
         fi
         # echo "Not Found $app_class in workspace $workspace" | tee -a "$LOGFILE"
-        sleep 0.1  # Check every 100ms
+        sleep 0.1 # Check every 100ms
     done
 }
 
@@ -22,15 +22,14 @@ i3-msg "workspace 1; move workspace to output DP1; exec wezterm"
 wait_for_window_in_workspace "org.wezfurlong.wezterm" "1"
 wezterm cli spawn -- bash -c "tmux"
 
-# Open Chrome in workspace 2 (Primary monitor)
-i3-msg "workspace 2; exec google-chrome"
-wait_for_window_in_workspace "Google-chrome" "2"
+# Open Zen workspace 2 (Primary monitor)
+i3-msg "workspace 2; exec zen-browser"
+wait_for_window_in_workspace "zen" "2"
 
-# Open Discord in workspace 9 (Secondary monitor)
-i3-msg "workspace 9; move workspace to output eDP1; exec discord"
-wait_for_window_in_workspace "discord" "9"
+# Open Discord in workspace 10 (Secondary monitor)
+i3-msg "workspace 10; move workspace to output eDP1; exec discord"
+wait_for_window_in_workspace "discord" "10"
 # sleep 10 # Discord takes a while to load
 
 # Focus back to workspaces 2
 # i3-msg "workspace 2"
-

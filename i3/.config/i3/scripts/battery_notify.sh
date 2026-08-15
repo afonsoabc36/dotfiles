@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 CHARGING=$(upower -i /org/freedesktop/UPower/devices/battery_BAT0 | rg -c 'state:\s*charging')
 BATTERY_PERCENTAGE=$(upower -i /org/freedesktop/UPower/devices/battery_BAT0 | rg -o 'percentage:\s+(\d+)%' | rg -o '\d+')

@@ -20,12 +20,13 @@ font pango:Fira Code Nerd Font 12
 #font pango:DejaVu Sans Mono 8
 
 exec --no-startup-id picom
+exec --no-startup-id /home/afonsoabc36/.local/bin/greenclip daemon
 exec --no-startup-id xinput | grep "SYNA3602:00 093A:0255 Touchpad" | cut -f2 | cut -c4- | xargs -I{} xinput set-prop {} "libinput Tapping Enabled" 1
 exec --no-startup-id xinput | grep "SYNA3602:00 093A:0255 Touchpad" | cut -f2 | cut -c4- | xargs -I{} xinput set-prop {} "libinput Natural Scrolling Enabled" 1
 exec --no-startup-id sh -c '~/.config/i3/scripts/display-setup.sh && feh --bg-scale $wallpaper'
 exec --no-startup-id sh -c '~/.config/i3/scripts/redshift-toggle.sh'
 # exec --no-startup-id sh -c '~/.config/i3/scripts/display-setup.sh'
-exec_always --no-startup-id ~/.config/polybar/launch_polybar.sh
+exec_always --no-startup-id '~/.config/polybar/launch_polybar.sh'
 # wallpaper/packground
 set $wallpaper ~/.config/.backgrounds/penguinsAroundComputer.jpg
 # set $wallpaper ~/.config/.backgrounds/notWindows.jpg
@@ -90,6 +91,8 @@ bindsym $mod+Shift+d exec --no-startup-id sh -c '~/.config/i3/scripts/display-se
 
 bindsym $mod+Shift+b exec --no-startup-id sh -c '~/.config/i3/scripts/redshift-toggle.sh'
 
+bindsym $mod+Shift+h exec --no-startup-id rofi -modi "clipboard:greenclip print" -show clipboard -run-command '{cmd}'
+
 # Workspace Setups
 bindsym $mod+Shift+l exec ~/.config/i3/scripts/workspace_layouts/rofi_ui_chooser.sh
 
@@ -108,6 +111,7 @@ for_window [urgent="latest"] focus
 # start a terminal
 bindsym $mod+Return exec wezterm
 bindsym $mod+c exec google-chrome
+bindsym $mod+z exec zen-browser
 bindsym $mod+y exec youtube-music
 
 # kill focused window
@@ -147,7 +151,7 @@ bindsym $mod+Shift+Up move workspace to output up
 bindsym $mod+Shift+Right move workspace to output right
 
 # split in horizontal orientation
-bindsym $mod+z split h
+bindsym $mod+x split h
 
 # split in vertical orientation
 bindsym $mod+v split v

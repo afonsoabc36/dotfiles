@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Toggle file to track state
 TOGGLE_FILE="/tmp/redshift_running"
@@ -9,5 +9,5 @@ if [ -f "$TOGGLE_FILE" ]; then
     rm "$TOGGLE_FILE"
 else
     redshift -O "$TEMP"
-    echo "on" > "$TOGGLE_FILE"
+    echo "on" >"$TOGGLE_FILE"
 fi

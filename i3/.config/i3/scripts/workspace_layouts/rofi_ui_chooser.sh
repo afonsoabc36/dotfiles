@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Step 1: Choose laptop or desk
 MODE=$(echo -e "laptop\ndesk" | rofi -dmenu -p "Select Mode:")

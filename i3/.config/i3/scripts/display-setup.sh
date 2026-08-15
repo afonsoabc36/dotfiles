@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Check if DP-1 is connected
 if xrandr | grep -w "DP1 connected"; then

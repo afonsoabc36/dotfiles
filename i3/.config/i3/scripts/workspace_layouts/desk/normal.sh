@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Function to wait for a window with a given class name
 wait_for_window_in_workspace() {
@@ -7,13 +7,13 @@ wait_for_window_in_workspace() {
     # sleep 0.1
 
     while true; do
-        if i3-msg -t get_tree | grep "name\":\"${workspace}\".*class\":\"${app_class}" ; then
+        if i3-msg -t get_tree | grep "name\":\"${workspace}\".*class\":\"${app_class}"; then
             # echo "Found $app_class in workspace $workspace" | tee -a "$LOGFILE"
             sleep 0.5 # Just in case
             break
         fi
         # echo "Not Found $app_class in workspace $workspace" | tee -a "$LOGFILE"
-        sleep 0.1  # Check every 100ms
+        sleep 0.1 # Check every 100ms
     done
 }
 
@@ -27,10 +27,9 @@ i3-msg "workspace 3; move workspace to output eDP1; exec google-chrome youtube.c
 wait_for_window_in_workspace "Google-chrome" "3"
 # sleep 1
 
-# Open Chrome in workspace 2 (Primary monitor)
-i3-msg "workspace 2; move workspace to output DP1; exec google-chrome"
-wait_for_window_in_workspace "Google-chrome" "2"
+# Open Zen in workspace 2 (Primary monitor)
+i3-msg "workspace 2; move workspace to output DP1; exec zen-browser"
+wait_for_window_in_workspace "zen" "2"
 
 # Focus back to workspace 2
 # i3-msg "workspace 2"
-
