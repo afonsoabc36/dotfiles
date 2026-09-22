@@ -269,7 +269,7 @@ alt-r = 'mode resize'
 #       9 = 1 
 #       10 = 1
 
-# # Home Side
+# Home Side
 # [workspace-to-monitor-force-assignment]
 #       1 = 1 
 #       2 = 1 

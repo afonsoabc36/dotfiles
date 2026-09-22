@@ -1,4 +1,4 @@
--- Wezter API
+-- Wezterm API
 local wezterm = require("wezterm")
 
 -- This will hold the configuration
@@ -6,8 +6,8 @@ local config = wezterm.config_builder()
 
 config.font = wezterm.font("FiraCode Nerd Font Mono")
 config.font_size = 24
-config.initial_cols = 91
-config.initial_rows = 52
+config.initial_cols = 125
+config.initial_rows = 33
 
 config.enable_tab_bar = false
 
@@ -27,9 +27,9 @@ config.color_scheme = "tokyonight_night"
 -- 	brights = { "#214969", "#E52E2E", "#44FFB1", "#FFE073", "#A277FF", "#a277ff", "#24EAF7", "#24EAF7" },
 -- }
 
-config.window_background_opacity = 1.0
 config.text_background_opacity = 1.0
-
-config.default_prog = { "/bin/bash", "-l" }
+-- config.window_background_opacity = 1.0
+config.window_background_opacity = 0.7
+config.macos_window_background_blur = 10
 
 return config
