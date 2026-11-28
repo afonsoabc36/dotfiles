@@ -3,10 +3,9 @@
 
 # If not running interactively, don't do anything
 case $- in
-    *i*) ;;
-      *) return;;
+*i*) ;;
+*) return ;;
 esac
-
 
 ##############
 ## Starship ##
@@ -14,13 +13,11 @@ esac
 eval "$(starship init bash)"
 PROMPT_COMMAND='PS1="$(starship prompt)"'
 
-
 ###########
 ## SHOPT ##
 ###########
 shopt -s histappend
 shopt -s checkwinsize
-
 
 #############
 ## EXPORTS ##
@@ -34,11 +31,10 @@ export VISUAL=nvim
 export BAT_THEME=tokyonight_night
 # Sync history across tmux panes
 export PROMPT_COMMAND="history -a; $PROMPT_COMMAND"
-alias hl='history -n'  # History load
-alias hn='history -n'  # History load
+alias hl='history -n' # History load
+alias hn='history -n' # History load
 # Bind Ctrl+R to load then reverse search
 bind '"\er": "\C-a history -n\C-m\C-r"'
-
 
 ###################
 ## General Alias ##
@@ -66,17 +62,11 @@ alias vvim='\vim'
 alias vimm='\vim'
 alias v.='nvim .'
 alias vv='nvim .'
-alias l="eza --color=always --long --git --no-filesize --icons=always --no-user --almost-all"	
+alias l="eza --color=always --long --git --no-filesize --icons=always --no-user --almost-all"
 alias ll='\ls -alF'
 alias lss='\ls -A'
-alias cat='bat'
-alias catt='\cat'
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
 alias python='python3'
-if command -v rg &> /dev/null; then
-    alias grep='rg'
-    alias grepp='\grep'
-fi
 alias +x='chmod +x'
 alias km='xmodmap ~/.Xmodmap'
 
@@ -153,28 +143,27 @@ alias kd='killall Discord'
 ## Special Functions ##
 #######################
 extract() {
-	for archive in "$@"; do
-		if [ -f "$archive" ]; then
-			case "$archive" in
-			*.tar.bz2) tar xvjf "$archive" ;;
-			*.tar.gz) tar xvzf "$archive" ;;
-			*.bz2) bunzip2 "$archive" ;;
-			*.rar) rar x "$archive" ;;
-			*.gz) gunzip "$archive" ;;
-			*.tar) tar xvf "$archive" ;;
-			*.tbz2) tar xvjf "$archive" ;;
-			*.tgz) tar xvzf "$archive" ;;
-			*.zip) unzip "$archive" ;;
-			*.Z) uncompress "$archive" ;;
-			*.7z) 7z x "$archive" ;;
-			*) echo "Don't know how to extract '$archive'..." ;;
-			esac
-		else
-			echo "'$archive' is not a valid file!"
-		fi
-	done
+    for archive in "$@"; do
+        if [ -f "$archive" ]; then
+            case "$archive" in
+            *.tar.bz2) tar xvjf "$archive" ;;
+            *.tar.gz) tar xvzf "$archive" ;;
+            *.bz2) bunzip2 "$archive" ;;
+            *.rar) rar x "$archive" ;;
+            *.gz) gunzip "$archive" ;;
+            *.tar) tar xvf "$archive" ;;
+            *.tbz2) tar xvjf "$archive" ;;
+            *.tgz) tar xvzf "$archive" ;;
+            *.zip) unzip "$archive" ;;
+            *.Z) uncompress "$archive" ;;
+            *.7z) 7z x "$archive" ;;
+            *) echo "Don't know how to extract '$archive'..." ;;
+            esac
+        else
+            echo "'$archive' is not a valid file!"
+        fi
+    done
 }
-
 
 # If set, the pattern "**" used in a pathname expansion context will
 # match all files and zero or more directories and subdirectories.
@@ -190,8 +179,8 @@ fi
 
 # set a fancy prompt (non-color, unless we know we "want" color)
 case "$TERM" in
-    xterm-color|*-256color) color_prompt=yes;;
-    *) color_prompt=no;;
+xterm-color | *-256color) color_prompt=yes ;;
+*) color_prompt=no ;;
 esac
 
 # uncomment for a colored prompt, if the terminal has the capability; turned
@@ -201,29 +190,29 @@ esac
 
 if [ -n "$force_color_prompt" ]; then
     if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
-	# We have color support; assume it's compliant with Ecma-48
-	# (ISO/IEC-6429). (Lack of such support is extremely rare, and such
-	# a case would tend to support setf rather than setaf.)
-	color_prompt=yes
+        # We have color support; assume it's compliant with Ecma-48
+        # (ISO/IEC-6429). (Lack of such support is extremely rare, and such
+        # a case would tend to support setf rather than setaf.)
+        color_prompt=yes
     else
-	color_prompt=
+        color_prompt=
     fi
 fi
 
 # if [ "$color_prompt" = yes ]; then
-    # PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+# PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
 # else
-    # PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+# PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
 # fi
 unset color_prompt force_color_prompt
 
 # If this is an xterm set the title to user@host:dir
 # case "$TERM" in
 # xterm*|rxvt*)
-    # PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h: \w\a\]$PS1"
-    # ;;
+# PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h: \w\a\]$PS1"
+# ;;
 # *)
-    # ;;
+# ;;
 # esac
 
 # enable color support of ls and also add handy aliases
@@ -238,7 +227,6 @@ if [ -x /usr/bin/dircolors ]; then
     alias egrep='egrep --color=auto'
 fi
 
-
 # Alias definitions.
 # You may want to put all your additions into a separate file like
 # ~/.bash_aliases, instead of adding them here directly.
@@ -252,11 +240,11 @@ fi
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
 # sources /etc/bash.bashrc).
 if ! shopt -oq posix; then
-  if [ -f /usr/share/bash-completion/bash_completion ]; then
-    . /usr/share/bash-completion/bash_completion
-  elif [ -f /etc/bash_completion ]; then
-    . /etc/bash_completion
-  fi
+    if [ -f /usr/share/bash-completion/bash_completion ]; then
+        . /usr/share/bash-completion/bash_completion
+    elif [ -f /etc/bash_completion ]; then
+        . /etc/bash_completion
+    fi
 fi
 
 ################
@@ -271,47 +259,80 @@ alias 4a='cd ~/Desktop/4ano/'
 alias 4a1='cd ~/Desktop/4ano/1Semestre/'
 alias 4a2='cd ~/Desktop/4ano/2Semestre/'
 
-eg() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/EG/"; else target_dir="$HOME/Desktop/4ano/2Semestre/EG/${1}Aula"; if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi; fi; }
+eg() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/EG/"; else
+    target_dir="$HOME/Desktop/4ano/2Semestre/EG/${1}Aula"
+    if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi
+fi; }
 egp="$HOME/Desktop/4ano/2Semestre/EG"
 egptp="$HOME/Desktop/4ano/2Semestre/EG/Projeto/2TP"
-egtp() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/EG/Projeto/2TP/"; else target_dir="$HOME/Desktop/4ano/2Semestre/EG/Projeto/${1}TP"; if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi; fi; }
+egtp() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/EG/Projeto/2TP/"; else
+    target_dir="$HOME/Desktop/4ano/2Semestre/EG/Projeto/${1}TP"
+    if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi
+fi; }
 alias egs='cd ~/Desktop/4ano/2Semestre/EG/Slides/'
-egtpc() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/EG/TPC/"; else target_dir="$HOME/Desktop/4ano/2Semestre/EG/TPC/TPC${1}"; if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi; fi; }
+egtpc() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/EG/TPC/"; else
+    target_dir="$HOME/Desktop/4ano/2Semestre/EG/TPC/TPC${1}"
+    if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi
+fi; }
 
-npr() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/NPR/"; else target_dir="$HOME/Desktop/4ano/2Semestre/NPR/${1}Aula"; if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi; fi; }
+npr() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/NPR/"; else
+    target_dir="$HOME/Desktop/4ano/2Semestre/NPR/${1}Aula"
+    if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi
+fi; }
 nprp="$HOME/Desktop/4ano/2Semestre/NPR"
 alias nprtp='cd ~/Desktop/4ano/2Semestre/NPR/Projeto/G3App/'
 nprptp="$HOME/Desktop/4ano/2Semestre/NPR/Projeto/G3App"
 alias nprs='cd ~/Desktop/4ano/2Semestre/NPR/Slides/'
 
-rfm() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/RFM/"; else target_dir="$HOME/Desktop/4ano/2Semestre/RFM/${1}Aula"; if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi; fi; }
+rfm() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/RFM/"; else
+    target_dir="$HOME/Desktop/4ano/2Semestre/RFM/${1}Aula"
+    if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi
+fi; }
 rfmtp() {
-    if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/RFM/Projeto/TP3/"; else target_dir="$HOME/Desktop/4ano/2Semestre/RFM/Projeto/TP${1}"; if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi; fi
+    if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/RFM/Projeto/TP3/"; else
+        target_dir="$HOME/Desktop/4ano/2Semestre/RFM/Projeto/TP${1}"
+        if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi
+    fi
 }
 rfmp="$HOME/Desktop/4ano/2Semestre/RFM"
 rfmptp="$HOME/Desktop/4ano/2Semestre/RFM/Projeto/TP3"
 alias rfms='cd ~/Desktop/4ano/2Semestre/RFM/Slides/'
 alias rfmt='cd ~/Desktop/4ano/2Semestre/RFM/Teste/'
 
-rpcw() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/RPCW/"; else target_dir="$HOME/Desktop/4ano/2Semestre/RPCW/${1}Aula"; if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi; fi; }
+rpcw() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/RPCW/"; else
+    target_dir="$HOME/Desktop/4ano/2Semestre/RPCW/${1}Aula"
+    if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi
+fi; }
 rpcwp="$HOME/Desktop/4ano/2Semestre/RPCW"
 alias rpcwtp='cd ~/Desktop/4ano/2Semestre/RPCW/Projeto/RPCW_DAD/'
 rpcwptp="$HOME/Desktop/4ano/2Semestre/RPCW/Projeto/RPCW_DAD"
 alias rpcws='cd ~/Desktop/4ano/2Semestre/RPCW/Slides/'
-rpcwtpc() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/RPCW/RPCW2025/"; else target_dir="$HOME/Desktop/4ano/2Semestre/RPCW/RPCW2025/TP${1}/"; if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi; fi; }
+rpcwtpc() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/RPCW/RPCW2025/"; else
+    target_dir="$HOME/Desktop/4ano/2Semestre/RPCW/RPCW2025/TP${1}/"
+    if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi
+fi; }
 
-rds() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/RDS/"; else target_dir="$HOME/Desktop/4ano/2Semestre/RDS/${1}Aula"; if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi; fi; }
+rds() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/RDS/"; else
+    target_dir="$HOME/Desktop/4ano/2Semestre/RDS/${1}Aula"
+    if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi
+fi; }
 rdsp="$HOME/Desktop/4ano/2Semestre/RDS"
 alias rdstp='cd ~/Desktop/4ano/2Semestre/RDS/Projeto/RDS-MLSPNetwork/'
 rdsptp="$HOME/Desktop/4ano/2Semestre/RDS/Projeto/RDS-MLSPNetwork"
 alias rdss='cd ~/Desktop/4ano/2Semestre/RDS/Slides/'
 
-spln() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/SPLN/"; else target_dir="$HOME/Desktop/4ano/2Semestre/SPLN/${1}Aula"; if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi; fi; }
+spln() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/SPLN/"; else
+    target_dir="$HOME/Desktop/4ano/2Semestre/SPLN/${1}Aula"
+    if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi
+fi; }
 splnp="$HOME/Desktop/4ano/2Semestre/SPLN"
 alias splntp='cd ~/Desktop/4ano/2Semestre/SPLN/Projeto/SPLNTP2'
 splnptp="$HOME/Desktop/4ano/2Semestre/SPLN/Projeto/SPLNTP2"
 alias splns='cd ~/Desktop/4ano/2Semestre/SPLN/Slides/'
-splntpc() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/SPLN/SPLN/"; else target_dir="$HOME/Desktop/4ano/2Semestre/SPLN/SPLN/TPC${1}"; if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi; fi; }
+splntpc() { if [ -z "$1" ]; then cd "$HOME/Desktop/4ano/2Semestre/SPLN/SPLN/"; else
+    target_dir="$HOME/Desktop/4ano/2Semestre/SPLN/SPLN/TPC${1}"
+    if [ ! -d "$target_dir" ]; then echo "Directory not found!"; else cd "$target_dir"; fi
+fi; }
 
 #########
 ## FZF ##
@@ -333,21 +354,21 @@ export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always --line-range :500 {}'"
 export FZF_ALT_C_OPTS="--preview 'eza --tree --color=always {} | head -200'"
 
 _fzf_comprun() {
-  local command=$1
-  shift
+    local command=$1
+    shift
 
-  case "$command" in
-    cd)           fzf --preview 'eza --tree --color=always {} | head -200' "$@" ;;
-    export|unset) fzf --preview "eval 'echo $'{}"         "$@" ;;
-    ssh)          fzf --preview 'dig {}'                   "$@" ;;
-    *)            fzf --preview "bat -n --color=always --line-range :500 {}" "$@" ;;
-  esac
+    case "$command" in
+    cd) fzf --preview 'eza --tree --color=always {} | head -200' "$@" ;;
+    export | unset) fzf --preview "eval 'echo $'{}" "$@" ;;
+    ssh) fzf --preview 'dig {}' "$@" ;;
+    *) fzf --preview "bat -n --color=always --line-range :500 {}" "$@" ;;
+    esac
 }
 if [ -f /usr/share/doc/fzf/examples/key-bindings.bash ]; then
-  source /usr/share/doc/fzf/examples/key-bindings.bash
+    source /usr/share/doc/fzf/examples/key-bindings.bash
 fi
 if [ -f /usr/share/doc/fzf/examples/completion.bash ]; then
-  source /usr/share/doc/fzf/examples/completion.bash
+    source /usr/share/doc/fzf/examples/completion.bash
 fi
 
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
@@ -359,9 +380,10 @@ eval "$(fzf --bash)"
 ##############
 cowfiles=("pikachu" "wall-e" "winnie")
 currentcowfile=${cowfiles[$RANDOM % ${#cowfiles[@]}]}
-echo -e  "                 I'm a programmer                 I make computer go beep boop"| fmt -w 50 | cowsay -f $currentcowfile
+echo -e "                 I'm a programmer                 I make computer go beep boop" | fmt -w 50 | cowsay -f $currentcowfile
 
 # Syntax Highlighting
 #source ~/.local/share/blesh/ble.sh
 export PATH="/home/linuxbrew/.linuxbrew/opt/python@3.12/bin:$PATH"
 . "/home/afonsoabc36/.deno/env"
+. "$HOME/.cargo/env"

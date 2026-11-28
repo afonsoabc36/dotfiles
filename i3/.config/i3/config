@@ -26,7 +26,7 @@ exec --no-startup-id xinput | grep "SYNA3602:00 093A:0255 Touchpad" | cut -f2 | 
 exec --no-startup-id sh -c '~/.config/i3/scripts/display-setup.sh && feh --bg-scale $wallpaper'
 exec --no-startup-id sh -c '~/.config/i3/scripts/redshift-toggle.sh'
 # exec --no-startup-id sh -c '~/.config/i3/scripts/display-setup.sh'
-exec_always --no-startup-id '~/.config/polybar/launch_polybar.sh'
+exec_always --no-startup-id sh -c '~/.config/polybar/launch_polybar.sh'
 # wallpaper/packground
 set $wallpaper ~/.config/.backgrounds/penguinsAroundComputer.jpg
 # set $wallpaper ~/.config/.backgrounds/notWindows.jpg

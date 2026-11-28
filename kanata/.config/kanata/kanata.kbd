@@ -1,0 +1,36 @@
+(defcfg
+  process-unmapped-keys yes
+)
+
+(defvar
+  tap-timeout 200
+  hold-timeout 200
+)
+
+(defsrc
+  caps
+  a s d f j k l ;
+)
+
+(defalias
+  ;; Caps Lock
+  caps-esc (tap-hold-release $tap-timeout $hold-timeout esc lctl)
+
+  ;; Left hand
+  a-sft (tap-hold-release $tap-timeout $hold-timeout a lsft)
+  s-ctl (tap-hold-release $tap-timeout $hold-timeout s lctl)
+  d-met (tap-hold-release $tap-timeout $hold-timeout d lmet)
+  f-alt (tap-hold-release $tap-timeout $hold-timeout f lalt)
+
+  ;; Right hand
+  j-alt (tap-hold-release $tap-timeout $hold-timeout j ralt)
+  k-met (tap-hold-release $tap-timeout $hold-timeout k rmet)
+  l-ctl (tap-hold-release $tap-timeout $hold-timeout l rctl)
+  ;-sft (tap-hold-release $tap-timeout $hold-timeout ; rsft)
+)
+
+(deflayer base
+  @caps-esc
+  @a-sft @s-ctl @d-met @f-alt
+  @j-alt @k-met @l-ctl @;-sft
+)
