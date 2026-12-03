@@ -381,7 +381,9 @@ eval "$(fzf --bash)"
 cowfiles=("pikachu" "wall-e" "winnie")
 currentcowfile=${cowfiles[$RANDOM % ${#cowfiles[@]}]}
 echo -e "                 I'm a programmer                 I make computer go beep boop" | fmt -w 50 | cowsay -f $currentcowfile
-
+# Go
+export PATH="$PATH:/usr/local/go/bin"
+export PATH="$PATH:$(go env GOPATH)/bin"
 # Syntax Highlighting
 #source ~/.local/share/blesh/ble.sh
 export PATH="/home/linuxbrew/.linuxbrew/opt/python@3.12/bin:$PATH"
