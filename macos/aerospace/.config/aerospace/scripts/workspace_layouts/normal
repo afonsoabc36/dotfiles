@@ -1,68 +1,86 @@
 #!/usr/bin/env bash
 
-# Wait for a window with a given app name in a given workspace
-wait_for_window_in_workspace() {
-    app_name="$1"
+# Opens the usual apps and puts each one on its workspace.
+
+AEROSPACE=/opt/homebrew/bin/aerospace
+
+# --- Ask before doing anything (started by mistake? just press Enter or Escape) ---
+answer=$(osascript -e 'display dialog "Open all apps and move them to their workspaces?" with title "AeroSpace layout" buttons {"Cancel", "Start"} default button "Cancel" cancel button "Cancel" giving up after 30' 2>/dev/null)
+case "$answer" in
+    *"button returned:Start"*"gave up:false"*) ;;
+    *) exit 0 ;;
+esac
+
+# Window ids currently open for an app (matched by its .app path, not its name)
+window_ids() {
+    "$AEROSPACE" list-windows --monitor all --format '%{window-id}|%{app-bundle-path}' 2>/dev/null |
+        awk -F'|' -v p="$1" '$2 == p { print $1 }'
+}
+
+# Open a NEW instance of an app and move exactly the windows it creates to a workspace.
+# The windows are found by id (the ones that did not exist before), so the focused window
+# is never touched. Gives up after $timeout seconds.
+open_and_move() {
+    app="$1"
     workspace="$2"
-    while true; do
-        if aerospace list-windows --workspace "$workspace" | grep "$app_name" >/dev/null; then
-            sleep 0.5
-            break
-        fi
-        sleep 0.1
+    timeout="${3:-60}"
+
+    if [ ! -d "$app" ]; then
+        echo "skipping $app: not installed" >&2
+        return 0
+    fi
+
+    before=$(window_ids "$app")
+    open -n "$app"
+
+    new=""
+    for _ in $(seq 1 $((timeout * 5))); do
+        new=$(comm -13 <(echo "$before" | sort) <(window_ids "$app" | sort))
+        [ -n "$new" ] && break
+        sleep 0.2
+    done
+    if [ -z "$new" ]; then
+        echo "no new window for $app after ${timeout}s, not moving anything" >&2
+        return 0
+    fi
+
+    # Let the app finish creating its windows (splash screens, main window), then move all of them
+    sleep 1.5
+    new=$(comm -13 <(echo "$before" | sort) <(window_ids "$app" | sort))
+    for id in $new; do
+        "$AEROSPACE" move-node-to-workspace --window-id "$id" "$workspace"
     done
 }
 
 # --- Workspace 1: WezTerm ---
-aerospace msg workspace 1
-open -n "/Applications/WezTerm.app"
-sleep 4
-aerospace move-node-to-workspace 1
-wait_for_window_in_workspace "WezTerm" 1
+open_and_move "/Applications/WezTerm.app" 1
 wezterm cli spawn -- bash -c "tmux"
-sleep 3
 
 # --- Workspace 2: Zen ---
-open -n "/Applications/Zen.app"
-sleep 4
-aerospace move-node-to-workspace 2
-wait_for_window_in_workspace "Zen" 2
+open_and_move "/Applications/Zen.app" 2
 
 # --- Workspace 3: Microsoft Teams + Todoist ---
-open -n "/Applications/Microsoft Teams.app"
-sleep 10
-aerospace move-node-to-workspace 3
-wait_for_window_in_workspace "Microsoft Teams" 3
-open -n "/Applications/Todoist.app"
-sleep 4
-aerospace move-node-to-workspace 3
-wait_for_window_in_workspace "Todoist" 3
+open_and_move "/Applications/Microsoft Teams.app" 3 90
+open_and_move "/Applications/Todoist.app" 3
 
 # --- Workspace 4: Obsidian ---
-open -n "/Applications/Obsidian.app"
-sleep 3
-aerospace move-node-to-workspace 4
-wait_for_window_in_workspace "Obsidian" 4
+open_and_move "/Applications/Obsidian.app" 4
 
-# --- Workspace 5: Utils ---
-nohup /Applications/AWS\ VPN\ Client/AWS\ VPN\ Client.app/Contents/MacOS/AWS\ VPN\ Client 2>&1 &
-sleep 3
-open "/Applications/flameshot.app"
-sleep 2
+# --- Workspace 5: Utils (not moved, they live in the menu bar) ---
+if [ -d "/Applications/AWS VPN Client" ]; then
+    nohup "/Applications/AWS VPN Client/AWS VPN Client.app/Contents/MacOS/AWS VPN Client" >/dev/null 2>&1 &
+    sleep 3
+fi
+[ -d "/Applications/Flameshot.app" ] && open "/Applications/Flameshot.app"
 
 # --- Workspace 8: Outlook ---
-open -n "/Applications/Microsoft Outlook.app"
-sleep 10
-aerospace move-node-to-workspace 8
-wait_for_window_in_workspace "Microsoft Outlook" 8
+open_and_move "/Applications/Microsoft Outlook.app" 8 90
 
 # --- Workspace 9: YT Music ---
-open -n "/Applications/YT Music.app"
-sleep 4
-aerospace move-node-to-workspace 9
-wait_for_window_in_workspace "YT Music" 9
+open_and_move "/Applications/YT Music.app" 9
 
 # --- Workspace 10: Brave ---
-open -n "/Applications/Brave Browser.app"
-sleep 4
-aerospace move-node-to-workspace 10
+open_and_move "/Applications/Brave Browser.app" 10
+
+# Finish on the first workspace
+"$AEROSPACE" workspace 1
