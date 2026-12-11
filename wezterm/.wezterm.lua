@@ -6,12 +6,12 @@ local config = wezterm.config_builder()
 
 config.font = wezterm.font("FiraCode Nerd Font Mono")
 config.font_size = 24
-config.initial_cols = 125
-config.initial_rows = 33
+-- config.initial_cols = 125
+-- config.initial_rows = 33
 
 config.enable_tab_bar = false
 
-config.window_decorations = "NONE" -- "TITLE | RESIZE" or "TITLE | NONE" or "NONE"
+config.window_decorations = "RESIZE" -- "TITLE | RESIZE" or "TITLE | NONE" or "NONE"
 
 config.color_scheme = "tokyonight_night"
 
@@ -31,5 +31,15 @@ config.text_background_opacity = 1.0
 -- config.window_background_opacity = 1.0
 config.window_background_opacity = 0.7
 config.macos_window_background_blur = 10
+
+-- open maximized instead of the default 80x24 grid
+wezterm.on("gui-startup", function(cmd)
+  local _, _, window = wezterm.mux.spawn_window(cmd or {})
+  local gui = window:gui_window()
+  -- borderless windows (decorations NONE) ignore maximize(), so size to the screen explicitly
+  local screen = wezterm.gui.screens().active
+  gui:set_position(screen.x, screen.y)
+  gui:set_inner_size(screen.width, screen.height)
+end)
 
 return config

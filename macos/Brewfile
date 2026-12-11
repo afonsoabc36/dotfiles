@@ -1,0 +1,66 @@
+# Install everything with: brew bundle --file=~/git/dotfiles/macos/Brewfile
+
+tap "nikitabobko/tap"   # aerospace
+tap "FelixKratz/formulae" # borders, sketchybar
+tap "wontaeyang/hrm"    # home row mods
+
+# Installed manually so far
+brew "gnupg"
+brew "pinentry-mac"
+
+# Dotfile tooling (stow dirs in setup.sh / macos/* configs)
+brew "stow"
+brew "gh"
+brew "neovim"
+brew "tree-sitter-cli"  # nvim-treesitter parser builds
+brew "deno"
+brew "go"
+brew "gopls"
+brew "gofumpt"
+brew "golines"
+brew "ffmpeg"
+brew "tmux"
+brew "starship"
+brew "bat"
+
+# macOS window management / bar
+cask "nikitabobko/tap/aerospace"
+brew "FelixKratz/formulae/borders"
+brew "FelixKratz/formulae/sketchybar"
+cask "hammerspoon"
+
+# Terminal
+cask "wezterm"
+
+# Notes
+cask "obsidian"
+cask "keepassxc"
+
+# Home row mods (needs Accessibility permission)
+cask "hrm"
+
+# sketchybar dependencies (fonts used by the theme, jq used by plugins)
+brew "jq"
+cask "font-fira-code-nerd-font"
+cask "font-sketchybar-app-font"
+
+# Launcher
+cask "raycast"
+
+# External displays over USB (DisplayLink docks/adapters); needs sudo + system extension approval
+cask "displaylink"
+
+# Microsoft Windows App (remote desktop / Windows 365)
+cask "windows-app"
+
+# AWS Client VPN (pkg installer, needs sudo)
+cask "aws-vpn-client"
+
+# Music
+cask "yt-music"
+
+# Menu bar utilities (volume mixer, system monitor, window snapping, ...)
+cask "vorssaint"
+
+# MaCursor 3.0.0 has no cask: installed (pinned + sha256-checked) by setup-macos.sh
+# Flameshot 15.0.0: cask is disabled in Homebrew, installed (pinned + sha256-checked) by setup-macos.sh

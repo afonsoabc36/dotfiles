@@ -65,6 +65,9 @@ sketchybar --add event aerospace_service_mode_enabled_changed
 
 monitor_ids=( $(aerospace list-monitors | awk '{print $1}') )
 
+# Remember what this bar was built from (plugins/display_change reloads only when it differs).
+{ aerospace list-monitors; aerospace list-workspaces --all --format '%{workspace} %{monitor-id}'; } > "${TMPDIR:-/tmp}/sketchybar_monitors.sig" 2>/dev/null
+
 # TODO:
 # - Update this view when moving workspaces to a different monitors.
 # - Only show workspaces with active windows or currently selected like in i3

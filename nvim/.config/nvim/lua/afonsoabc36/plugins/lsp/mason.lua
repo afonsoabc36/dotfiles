@@ -82,6 +82,10 @@ return {
                 end,
             },
         })
+        -- gopls comes from Homebrew (macos/Brewfile), not Mason: enable it directly
+        vim.lsp.config("gopls", { capabilities = capabilities })
+        vim.lsp.enable("gopls")
+
         local l = vim.lsp
         l.handlers["textDocument/hover"] = function(_, result, ctx, config)
             config = config or { border = "rounded", focusable = true }

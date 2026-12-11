@@ -1,0 +1,67 @@
+{
+  "bilateralFiltering" : true,
+  "enabled" : true,
+  "holdTriggerOnRelease" : true,
+  "keyBindings" : [
+    {
+      "enabled" : true,
+      "keyCode" : 0,
+      "modifier" : "shift",
+      "position" : "leftPinky"
+    },
+    {
+      "enabled" : true,
+      "keyCode" : 1,
+      "modifier" : "control",
+      "position" : "leftRing"
+    },
+    {
+      "enabled" : true,
+      "keyCode" : 2,
+      "modifier" : "option",
+      "position" : "leftMiddle"
+    },
+    {
+      "enabled" : true,
+      "keyCode" : 3,
+      "modifier" : "command",
+      "position" : "leftIndex"
+    },
+    {
+      "enabled" : false,
+      "keyCode" : 5,
+      "position" : "leftIndexInner"
+    },
+    {
+      "enabled" : false,
+      "keyCode" : 4,
+      "position" : "rightIndexInner"
+    },
+    {
+      "enabled" : true,
+      "keyCode" : 38,
+      "modifier" : "command",
+      "position" : "rightIndex"
+    },
+    {
+      "enabled" : true,
+      "keyCode" : 40,
+      "modifier" : "option",
+      "position" : "rightMiddle"
+    },
+    {
+      "enabled" : true,
+      "keyCode" : 37,
+      "modifier" : "control",
+      "position" : "rightRing"
+    },
+    {
+      "enabled" : true,
+      "keyCode" : 41,
+      "modifier" : "shift",
+      "position" : "rightPinky"
+    }
+  ],
+  "quickTapTermMs" : 150,
+  "requirePriorIdleMs" : 150
+}

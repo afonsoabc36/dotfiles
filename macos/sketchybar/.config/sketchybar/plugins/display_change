@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+
+# Reload the bar only when the monitor setup really changed (plugged/unplugged, or the
+# workspace-to-monitor mapping), so the workspace items are rebuilt for the current monitors.
+# Waking from sleep alone does nothing: displays reconnect one by one and fire display_change
+# themselves, and rebuilding for a half-woken setup makes the bar vanish and come back slowly.
+
+# Only react to real display events. `sketchybar --update` (end of sketchybarrc)
+# runs every script once without a sender; reloading then would loop forever.
+[ "$SENDER" = "display_change" ] || exit 0
+
+LOCK="${TMPDIR:-/tmp}/sketchybar_display_change.lock"
+LOG="${TMPDIR:-/tmp}/sketchybar_display_change.log"
+echo "$$" > "$LOCK"
+
+log() { printf '%s [%s] %s\n' "$(date +%H:%M:%S)" "$$" "$*" >> "$LOG"; }
+# keep the log small
+[ "$(wc -l < "$LOG" 2>/dev/null || echo 0)" -gt 300 ] && tail -n 100 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+
+SIG_FILE="${TMPDIR:-/tmp}/sketchybar_monitors.sig"
+signature() {
+  { aerospace list-monitors; aerospace list-workspaces --all --format '%{workspace} %{monitor-id}'; } 2>/dev/null
+}
+
+log "display_change event"
+
+# Wait until AeroSpace reports the same monitors twice in a row (about 1s when nothing is
+# changing, up to ~7s while displays reconnect after a wake), so we never rebuild for a
+# transient state.
+NEW_SIG=""
+PREV="-"
+for _ in $(seq 1 14); do
+  sleep 0.5
+  [ "$(cat "$LOCK" 2>/dev/null)" = "$$" ] || { log "superseded by a newer event"; exit 0; }
+  PREV="$NEW_SIG"
+  NEW_SIG="$(signature)"
+  [ -n "$NEW_SIG" ] && [ "$NEW_SIG" = "$PREV" ] && break
+done
+
+if [ -z "$NEW_SIG" ] || [ "$NEW_SIG" != "$PREV" ]; then
+  log "monitors never settled (or aerospace not answering): leaving the bar alone"
+  exit 0
+fi
+
+if [ "$NEW_SIG" != "$(cat "$SIG_FILE" 2>/dev/null)" ]; then
+  log "monitors changed: reloading"
+  log "  old: $(tr '\n' ';' < "$SIG_FILE" 2>/dev/null)"
+  log "  new: $(printf '%s' "$NEW_SIG" | tr '\n' ';')"
+  printf '%s\n' "$NEW_SIG" > "$SIG_FILE"
+  sketchybar --reload
+else
+  log "no change: nothing to do"
+fi
