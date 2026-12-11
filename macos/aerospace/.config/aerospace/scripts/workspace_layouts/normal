@@ -11,19 +11,23 @@ case "$answer" in
     *) exit 0 ;;
 esac
 
-# Window ids currently open for an app (matched by its .app path, not its name)
+# Window ids currently open for an app (matched by its real .app path, not its name)
 window_ids() {
+    real=$(realpath "$1" 2>/dev/null || echo "$1")
     "$AEROSPACE" list-windows --monitor all --format '%{window-id}|%{app-bundle-path}' 2>/dev/null |
-        awk -F'|' -v p="$1" '$2 == p { print $1 }'
+        awk -F'|' -v p="$real" '$2 == p { print $1 }'
 }
 
 # Open a NEW instance of an app and move exactly the windows it creates to a workspace.
 # The windows are found by id (the ones that did not exist before), so the focused window
 # is never touched. Gives up after $timeout seconds.
+# Optional 4th argument: a command that opens the window instead of `open -n` (e.g. an
+# AppleScript for apps that cannot run twice, or to run a command in a terminal).
 open_and_move() {
     app="$1"
     workspace="$2"
     timeout="${3:-60}"
+    launcher="$4"
 
     if [ ! -d "$app" ]; then
         echo "skipping $app: not installed" >&2
@@ -31,7 +35,11 @@ open_and_move() {
     fi
 
     before=$(window_ids "$app")
-    open -n "$app"
+    if [ -n "$launcher" ]; then
+        eval "$launcher"
+    else
+        open -n "$app"
+    fi
 
     new=""
     for _ in $(seq 1 $((timeout * 5))); do
@@ -56,12 +64,13 @@ open_and_move() {
 open_and_move "/Applications/WezTerm.app" 1
 wezterm cli spawn -- bash -c "tmux"
 
-# --- Workspace 2: Zen ---
-open_and_move "/Applications/Zen.app" 2
+# --- Workspace 2: Prisma Access Browser ---
+open_and_move "/Applications/Prisma Access Browser.app" 2
 
-# --- Workspace 3: Microsoft Teams + Todoist ---
+# --- Workspace 3: Microsoft Teams + iTerm2 running pipes.sh ---
 open_and_move "/Applications/Microsoft Teams.app" 3 90
-open_and_move "/Applications/Todoist.app" 3
+open_and_move "/Applications/iTerm.app" 3 30 \
+    "osascript -e 'tell application \"iTerm\" to create window with default profile command \"/opt/homebrew/bin/pipes.sh\"'"
 
 # --- Workspace 4: Obsidian ---
 open_and_move "/Applications/Obsidian.app" 4
@@ -79,8 +88,9 @@ open_and_move "/Applications/Microsoft Outlook.app" 8 90
 # --- Workspace 9: YT Music ---
 open_and_move "/Applications/YT Music.app" 9
 
-# --- Workspace 10: Brave ---
-open_and_move "/Applications/Brave Browser.app" 10
+# --- Workspace 10: Safari (cannot run twice: ask it for a new window instead of open -n) ---
+open_and_move "/Applications/Safari.app" 10 30 \
+    "osascript -e 'tell application \"Safari\" to make new document'"
 
 # Finish on the first workspace
 "$AEROSPACE" workspace 1
